@@ -1,0 +1,191 @@
+/* ---------- Fragment Serif (PP Fragment) ----------
+   Commercial font — requires a license from pangrampangram.com.
+   Drop the .woff2 files into public/fonts/ with these exact names
+   (see public/fonts/README.md). Until then, the site automatically
+   falls back to Fraunces. */
+@font-face {
+  font-family: "Fragment Serif";
+  src: url("/fonts/fragment-serif-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fragment Serif";
+  src: url("/fonts/fragment-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fragment Serif";
+  src: url("/fonts/fragment-serif-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fragment Serif";
+  src: url("/fonts/fragment-serif-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::selection {
+    @apply bg-bronze text-ink;
+  }
+}
+
+@layer components {
+  /* Small uppercase section label, e.g. "FEATURED LISTINGS" */
+  .label {
+    @apply text-xs uppercase tracking-widest2 text-bronze;
+  }
+
+  .btn-solid {
+    @apply inline-block font-serif uppercase tracking-[0.08em] rounded-full bg-cream text-ink px-9 py-3.5 transition-colors hover:bg-bronze hover:text-ink;
+  }
+
+  .btn-outline {
+    @apply inline-block font-serif uppercase tracking-[0.08em] rounded-full border border-cream/40 text-cream px-9 py-3.5 transition-colors hover:border-bronze hover:text-bronze;
+  }
+
+  .input {
+    @apply w-full bg-ink border border-cream/15 px-4 py-3 text-sm text-cream placeholder:text-sand/60 focus:outline-none focus:border-bronze;
+  }
+
+  /* Text link with a smooth grow-from-left underline on hover */
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Clickable property tag */
+  .chip {
+    @apply inline-block border border-cream/25 px-3 py-1.5 text-[10px] uppercase tracking-widest2 text-cream/85 transition-colors hover:border-bronze hover:text-bronze;
+  }
+}
+
+/* ---------- Scroll animations ---------- */
+
+/* Block reveal: fades up when scrolled into view */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image reveal: zooms out as it fades in */
+.reveal-zoom {
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1.1s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 1.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-zoom.reveal-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Slide-in reveals: children of a "group" reveal container.
+   .slide-left enters from the left, .slide-right from the right. */
+.slide-left,
+.slide-right {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+.slide-left {
+  transform: translateX(-3.5rem);
+}
+.slide-right {
+  transform: translateX(3.5rem);
+  transition-delay: 0.15s;
+}
+.reveal-visible .slide-left,
+.reveal-visible .slide-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Word-by-word heading reveal */
+.wr-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* breathing room so descenders (p, g, y) and italic overhangs
+     aren't clipped by the mask — the negative margins cancel it
+     out so the layout doesn't shift */
+  padding: 0.1em 0.08em 0.22em 0.04em;
+  margin: -0.1em -0.08em -0.22em -0.04em;
+}
+.wr-word {
+  display: inline-block;
+  transform: translateY(160%);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.6s ease;
+}
+.wr-visible .wr-word {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Gallery image crossfade */
+@keyframes fadezoom {
+  from {
+    opacity: 0.3;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-fadezoom {
+  animation: fadezoom 0.8s ease both;
+}
+
+/* Accessibility: skip animations if the user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-zoom,
+  .slide-left,
+  .slide-right,
+  .wr-word {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .animate-fadezoom {
+    animation: none !important;
+  }
+}
