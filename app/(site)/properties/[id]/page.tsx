@@ -62,7 +62,7 @@ export default async function PropertyDetailPage({
       </div>
 
       {/* Right — scrolling info panel */}
-      <div className="px-6 sm:px-10 lg:px-14 pt-12 lg:pt-32 pb-24">
+      <div className="px-6 sm:px-10 lg:px-14 pt-12 lg:pt-32 pb-16 md:pb-24">
         <Link
           href="/properties"
           className="link-underline inline-block text-xs uppercase tracking-widest2 text-sand"
@@ -122,7 +122,7 @@ export default async function PropertyDetailPage({
         )}
 
         {/* Big numbers — size & price */}
-        <div className="mt-20 space-y-16">
+        <div className="mt-14 md:mt-20 space-y-10 md:space-y-16">
           {property.sqft ? (
             <Reveal>
               <p className="font-serif italic text-2xl text-cream/90">Size</p>
@@ -150,7 +150,7 @@ export default async function PropertyDetailPage({
 
         {/* Contact form */}
         <Reveal>
-          <div className="mt-20 bg-coal border border-cream/10 p-8">
+          <div className="mt-14 md:mt-20 bg-coal border border-cream/10 p-8">
             <h2 className="font-serif italic text-2xl">
               Interested in this property?
             </h2>
@@ -165,7 +165,7 @@ export default async function PropertyDetailPage({
 
         {/* Additional details */}
         <Reveal>
-          <div className="mt-20">
+          <div className="mt-14 md:mt-20">
             <p className="label">Additional Details</p>
             <dl className="mt-6">
               {details.map(([term, value]) => (

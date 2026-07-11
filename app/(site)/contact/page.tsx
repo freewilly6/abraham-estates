@@ -9,7 +9,7 @@ export default async function ContactPage() {
   const profile = await getProfile();
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-36 pb-24">
+    <div className="mx-auto max-w-7xl px-6 pt-28 pb-16 md:pt-36 md:pb-24">
       <Reveal>
         <p className="label">Contact</p>
       </Reveal>
@@ -19,7 +19,7 @@ export default async function ContactPage() {
         className="mt-4 font-serif text-5xl md:text-6xl block"
       />
 
-      <div className="mt-16 grid gap-16 lg:grid-cols-2">
+      <div className="mt-10 md:mt-16 grid gap-10 lg:gap-16 lg:grid-cols-2">
         <div>
           <Reveal>
             <p className="leading-relaxed text-sand max-w-md">

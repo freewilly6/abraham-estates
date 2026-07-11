@@ -52,7 +52,7 @@ export default async function PropertiesPage({
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-36 pb-24">
+    <div className="mx-auto max-w-7xl px-6 pt-28 pb-16 md:pt-36 md:pb-24">
       {/* Results header */}
       <Reveal>
         <h1 className="font-serif text-5xl md:text-6xl">

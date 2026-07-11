@@ -9,7 +9,7 @@ export default async function AboutPage() {
   const profile = await getProfile();
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-36 pb-24">
+    <div className="mx-auto max-w-7xl px-6 pt-28 pb-16 md:pt-36 md:pb-24">
       <Reveal>
         <p className="label">About</p>
       </Reveal>
@@ -24,7 +24,7 @@ export default async function AboutPage() {
         </p>
       </Reveal>
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-5">
+      <div className="mt-10 md:mt-16 grid gap-10 lg:gap-12 lg:grid-cols-5">
         <Reveal variant="zoom" className="lg:col-span-2 overflow-hidden">
           {profile.photo_url ? (
             // eslint-disable-next-line @next/next/no-img-element

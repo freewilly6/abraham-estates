@@ -4,7 +4,7 @@ import type { AgentProfile } from "@/lib/types";
 export default function Footer({ profile }: { profile: AgentProfile }) {
   return (
     <footer className="border-t border-cream/10 bg-ink">
-      <div className="mx-auto max-w-7xl px-6 py-16 grid gap-12 md:grid-cols-3">
+      <div className="mx-auto max-w-7xl px-6 py-12 md:py-16 grid gap-10 md:gap-12 md:grid-cols-3">
         <div>
           <p className="font-serif text-2xl">
             Abraham <span className="text-bronze">Estates</span>
